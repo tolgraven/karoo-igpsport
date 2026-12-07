@@ -12,7 +12,18 @@ ambient light, battery/ETA-aware brightness, custom-mode editing, data fields an
 Owner: Joen (`tolgraven`). Owner preference: post a plan before big design decisions, then report
 progress.
 
-## Stack (planned)
+## Base: fork of tiagodias00/igpsport-karoo
+
+Decided 2026-12-07 (Joen owns a **VS1200S**, the exact model upstream was built and tested on): this repo
+merges the full history of https://github.com/tiagodias00/igpsport-karoo (MIT). Upstream is the `upstream`
+remote; pull fixes with `git fetch upstream && git merge upstream/main`. Package is still
+`com.tiagodias.igpsportkaroo` — rename only together with a deliberate applicationId change (it breaks
+update-in-place on the Karoo).
+
+Local toolchain on airie: `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`,
+Android cmdline-tools via Homebrew cask (`sdkmanager` on PATH). `./gradlew :protocol:test` passes (79 tests).
+
+## Stack
 
 - Kotlin, single Android app module + a pure-JVM `protocol` module (unit-testable without Android).
 - `io.hammerhead:karoo-ext` **1.1.10** (latest as of 2026-11-30). Docs:
